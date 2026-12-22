@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-app="employee-managment" data-assets="assets/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit project · Employee Management</title>
+<meta name="description" content="Edit project · Employee Management">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="app">
+<header class="topbar" data-inert-with-drawer>
+<button id="nav-toggle" class="icon-btn" type="button" aria-controls="sidenav" aria-expanded="true" aria-label="Collapse navigation"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"/></svg></button>
+<a class="brand" href="dashboard.html"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users"/></svg></span><span>Employee Management</span></a>
+<span class="topbar-spacer"></span>
+<div class="topbar-actions"><button class="icon-btn theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false"><svg class="icon i-sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg><svg class="icon i-moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg></button></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Main" data-label="Main navigation">
+<div class="drawer-head"><a class="brand" href="dashboard.html"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users"/></svg></span><span>Employee Management</span></a><button class="icon-btn" type="button" data-close-drawer aria-label="Close navigation"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-x"/></svg></button></div>
+<div class="nav-group"><ul class="nav-list"><li><a class="nav-link" href="dashboard.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-dashboard"/></svg><span>Dashboard</span></a></li><li><a class="nav-link" href="employees.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users"/></svg><span>Employees</span></a></li><li><a class="nav-link" href="projects.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-briefcase"/></svg><span>Projects</span></a></li></ul></div>
+</nav>
+<div class="scrim" data-close-drawer></div>
+<main id="main" tabindex="-1" data-inert-with-drawer><div class="content">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a class="breadcrumb-back" href="project.html"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-chevron-left"/></svg>Atlas portal rebuild</a><ol><li><a href="dashboard.html">Dashboard</a></li><li><a href="projects.html">Projects</a></li><li><a href="project.html">Atlas portal rebuild</a></li><li><span aria-current="page">Edit</span></li></ol></nav>
+<div class="content-narrow">
+<div class="page-header"><div><h1>Edit Atlas portal rebuild</h1><p class="page-sub">Fields are required unless marked optional.</p></div></div>
+<form class="form" data-validate data-success-href="project.html" aria-label="Project details">
+<div class="error-summary" tabindex="-1" hidden role="alert"><h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg><span class="msg">There are problems</span></h2><ul></ul></div>
+<section class="form-section"><div class="form-grid form-grid-2">
+<div class="field span-2"><label class="label" for="pname">Project name</label><input class="input" type="text" value="Atlas portal rebuild" id="pname" name="pname" required aria-describedby="pname-error" data-error="Enter a project name" ><p class="field-error" id="pname-error" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg><span class="msg"></span></p></div>
+<div class="field"><label class="label" for="pstatus">Status</label><span class="hint" id="pstatus-hint">Pick a suggestion or type your own.</span><input class="input" type="text" value="Active" id="pstatus" name="pstatus" required aria-describedby="pstatus-hint pstatus-error" data-error="Enter a status" list="status-list"><p class="field-error" id="pstatus-error" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg><span class="msg"></span></p></div>
+<div class="field"><label class="label" for="pversion">Version</label><span class="hint" id="pversion-hint">Whole number, for example 3.</span><input class="input" type="number" value="3" id="pversion" name="pversion" required aria-describedby="pversion-hint pversion-error" data-error="Enter a version number" data-min="0" data-error-min="Version must be 0 or more" inputmode="numeric" ><p class="field-error" id="pversion-error" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg><span class="msg"></span></p></div>
+<div class="field span-2"><label class="label" for="pmanager">Manager</label><span class="hint" id="pmanager-hint">Free text in this release.</span><input class="input" type="text" value="Grace Okafor" id="pmanager" name="pmanager" required aria-describedby="pmanager-hint pmanager-error" data-error="Enter the project manager's name" ><p class="field-error" id="pmanager-error" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg><span class="msg"></span></p></div>
+<div class="field span-2"><label class="label" for="pdesc">Description<span class="opt">Optional</span></label><span class="hint" id="pdesc-hint">Up to 2,000 characters.</span><textarea class="textarea" rows="4" id="pdesc" name="pdesc" aria-describedby="pdesc-hint pdesc-error" >Customer portal moved to the new platform, with single sign-on and a refreshed account area.</textarea><p class="field-error" id="pdesc-error" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg><span class="msg"></span></p></div>
+</div><datalist id="status-list"><option value="Planned"><option value="Active"><option value="On hold"><option value="Completed"></datalist></section>
+<div class="form-actions"><a class="btn btn-secondary" href="project.html">Cancel</a><button class="btn btn-primary" type="submit"><span class="spinner" aria-hidden="true"></span><span class="lbl">Save changes</span></button></div>
+</form></div>
+</div></main>
+</div>
+</div>
+<div class="demo-badge-mock" role="note" aria-label="Placement of the demo badge (demo build only)">Demo · sample data</div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<p id="status-live" class="visually-hidden" aria-live="polite"></p>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

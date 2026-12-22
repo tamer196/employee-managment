@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-app="employee-managment" data-assets="assets/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New employee · Employee Management</title>
+<meta name="description" content="New employee · Employee Management">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="app">
+<header class="topbar" data-inert-with-drawer>
+<button id="nav-toggle" class="icon-btn" type="button" aria-controls="sidenav" aria-expanded="true" aria-label="Collapse navigation"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"/></svg></button>
+<a class="brand" href="dashboard.html"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users"/></svg></span><span>Employee Management</span></a>
+<span class="topbar-spacer"></span>
+<div class="topbar-actions"><button class="icon-btn theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false"><svg class="icon i-sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg><svg class="icon i-moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg></button></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Main" data-label="Main navigation">
+<div class="drawer-head"><a class="brand" href="dashboard.html"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users"/></svg></span><span>Employee Management</span></a><button class="icon-btn" type="button" data-close-drawer aria-label="Close navigation"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-x"/></svg></button></div>
+<div class="nav-group"><ul class="nav-list"><li><a class="nav-link" href="dashboard.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-dashboard"/></svg><span>Dashboard</span></a></li><li><a class="nav-link" href="employees.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users"/></svg><span>Employees</span></a></li><li><a class="nav-link" href="projects.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-briefcase"/></svg><span>Projects</span></a></li></ul></div>
+</nav>
+<div class="scrim" data-close-drawer></div>
+<main id="main" tabindex="-1" data-inert-with-drawer><div class="content">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a class="breadcrumb-back" href="employees.html"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-chevron-left"/></svg>Employees</a><ol><li><a href="dashboard.html">Dashboard</a></li><li><a href="employees.html">Employees</a></li><li><span aria-current="page">New employee</span></li></ol></nav>
+<div class="content-narrow">
+<div class="page-header"><div><h1>New employee</h1><p class="page-sub">Fields are required unless marked optional.</p></div></div>
+<form class="form" data-validate data-success-href="employee.html" aria-labelledby="f-h">
+<h2 id="f-h" class="visually-hidden">Employee details</h2>
+<div class="error-summary" tabindex="-1" hidden role="alert"><h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg><span class="msg">There are problems</span></h2><ul></ul></div>
+<section class="form-section"><h2>Person</h2><div class="form-grid form-grid-2">
+<div class="field span-2"><label class="label" for="name">Full name</label><input class="input" type="text" value="" id="name" name="name" required aria-describedby="name-error" data-error="Enter the employee's full name" autocomplete="off" ><p class="field-error" id="name-error" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg><span class="msg"></span></p></div>
+<div class="field"><label class="label" for="email">Work email</label><span class="hint" id="email-hint">Must be unique. Try ada.byrne@example.com to see the duplicate error.</span><input class="input" type="email" value="" id="email" name="email" required aria-describedby="email-hint email-error" data-error="Enter a work email address" data-error-format="Enter an email address like name@example.com" data-taken="ada.byrne@example.com" data-error-taken="Another employee already uses this email" autocomplete="off" ><p class="field-error" id="email-error" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg><span class="msg"></span></p></div>
+<div class="field"><label class="label" for="phone">Phone<span class="opt">Optional</span></label><input class="input" type="tel" value="" id="phone" name="phone" aria-describedby="phone-error" autocomplete="off" inputmode="tel" ><p class="field-error" id="phone-error" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg><span class="msg"></span></p></div>
+</div></section>
+<section class="form-section"><h2>Role</h2><div class="form-grid form-grid-2">
+<div class="field"><label class="label" for="position">Position</label><input class="input" type="text" value="" id="position" name="position" required aria-describedby="position-error" data-error="Enter a position, for example Backend developer" ><p class="field-error" id="position-error" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg><span class="msg"></span></p></div>
+<div class="field"><label class="label" for="department">Department</label><span class="hint" id="department-hint">Pick a suggestion or type a new one.</span><input class="input" type="text" value="" id="department" name="department" required aria-describedby="department-hint department-error" data-error="Enter a department" list="dept-list"><p class="field-error" id="department-error" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"/></svg><span class="msg"></span></p></div>
+</div><datalist id="dept-list"><option value="Design"><option value="Engineering"><option value="Finance"><option value="Operations"><option value="People"><option value="Sales"></datalist></section>
+<div class="form-actions"><a class="btn btn-secondary" href="employees.html">Cancel</a><button class="btn btn-primary" type="submit" data-busy="Saving…"><span class="spinner" aria-hidden="true"></span><span class="lbl">Create employee</span></button></div>
+</form>
+<p class="hint" style="margin-top:var(--space-4)">Edit mode uses the same form: title "Edit Ada Byrne", fields prefilled, button "Save changes", success toast "Changes saved".</p>
+</div>
+</div></main>
+</div>
+</div>
+<div class="demo-badge-mock" role="note" aria-label="Placement of the demo badge (demo build only)">Demo · sample data</div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<p id="status-live" class="visually-hidden" aria-live="polite"></p>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

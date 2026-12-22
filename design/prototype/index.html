@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-app="employee-managment" data-assets="assets/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype index · Employee Management</title>
+<meta name="description" content="Prototype index · Employee Management">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="app">
+<header class="topbar" data-inert-with-drawer>
+<button id="nav-toggle" class="icon-btn" type="button" aria-controls="sidenav" aria-expanded="true" aria-label="Collapse navigation"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"/></svg></button>
+<a class="brand" href="dashboard.html"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users"/></svg></span><span>Employee Management</span></a>
+<span class="topbar-spacer"></span>
+<div class="topbar-actions"><button class="icon-btn theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false"><svg class="icon i-sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg><svg class="icon i-moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg></button></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Main" data-label="Main navigation">
+<div class="drawer-head"><a class="brand" href="dashboard.html"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users"/></svg></span><span>Employee Management</span></a><button class="icon-btn" type="button" data-close-drawer aria-label="Close navigation"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-x"/></svg></button></div>
+<div class="nav-group"><ul class="nav-list"><li><a class="nav-link" href="dashboard.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-dashboard"/></svg><span>Dashboard</span></a></li><li><a class="nav-link" href="employees.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users"/></svg><span>Employees</span></a></li><li><a class="nav-link" href="projects.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-briefcase"/></svg><span>Projects</span></a></li></ul></div>
+</nav>
+<div class="scrim" data-close-drawer></div>
+<main id="main" tabindex="-1" data-inert-with-drawer><div class="content">
+<div class="page-header"><div><h1>Employee Management · prototype</h1><p class="page-sub">PORT-77 wave-2 design. Static HTML, no build. Spec: Paca Docs › 04 Design › Wave 2 › UX Spec — Employee Management.</p></div></div>
+<div class="panel"><div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="table"><thead><tr><th scope="col">Screen</th><th scope="col">What it shows</th></tr></thead><tbody><tr><td><a class="row-link" href="dashboard.html">Dashboard</a></td><td>KPIs, head count by department, projects by status, recently changed. States: loaded, loading, empty, error.</td></tr><tr><td><a class="row-link" href="employees.html">Employees</a></td><td>Search, department and project filters, sortable table (cards below 768 px), paging, delete confirmation naming the projects. States: loaded, loading, no results, error.</td></tr><tr><td><a class="row-link" href="employee.html">Employee details</a></td><td>Details and the employee's projects. States: loaded, loading, not found, error.</td></tr><tr><td><a class="row-link" href="employee-form.html">New / edit employee</a></td><td>Validation with error summary, inline messages and the duplicate-email (409) message.</td></tr><tr><td><a class="row-link" href="projects.html">Projects</a></td><td>Status filter and chips, sortable table, cards on phones. States: loaded, loading, empty, error.</td></tr><tr><td><a class="row-link" href="project.html">Project details + members</a></td><td>Assignments: Add members (searchable multi-select list) and Remove. States incl. no members.</td></tr><tr><td><a class="row-link" href="project-form.html">Edit project</a></td><td>Same form pattern as the employee form.</td></tr></tbody></table></div></div>
+<p class="hint" style="margin-top:var(--space-4)">Use the theme button (top right) for light/dark and the menu button to collapse the navigation to a rail (≥ 1024 px) or open it as a drawer (&lt; 1024 px). The dashed "Prototype" bar on each page switches states; it is not part of the UI. The amber pill bottom-right only marks where the demo badge goes in the demo build (PORT-28).</p>
+</div></main>
+</div>
+</div>
+<div class="demo-badge-mock" role="note" aria-label="Placement of the demo badge (demo build only)">Demo · sample data</div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<p id="status-live" class="visually-hidden" aria-live="polite"></p>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
