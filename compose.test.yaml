@@ -1,0 +1,15 @@
+# compose.test.yaml (exits with the test result): lint, unit tests with coverage, Pages build, E2E (axe + keyboard).
+# Run: docker compose -f compose.test.yaml run --rm test
+services:
+  test:
+    image: mcr.microsoft.com/playwright:v1.65.2-noble # must match the locked @playwright/test (npm run lint checks it)
+    working_dir: /app
+    environment:
+      CI: "true"
+      NG_CLI_ANALYTICS: "false"
+    command: sh -c "npm ci --ignore-scripts && npm run lint && npm run test:ci && npm run build:pages && npm run e2e"
+    volumes:
+      - .:/app
+      - node_modules_test:/app/node_modules
+volumes:
+  node_modules_test:
