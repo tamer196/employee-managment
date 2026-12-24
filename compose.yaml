@@ -2,7 +2,7 @@
 # Own copy next to a teammate's? Set COMPOSE_PROJECT_NAME and WEB_PORT (see .env.example).
 services:
   dev:
-    image: node:24.23.0-alpine3.25
+    image: node:26.15.1-alpine3.25
     working_dir: /app
     command: sh -c "npm ci --ignore-scripts && npm start -- --host 0.0.0.0 --poll 2000"
     environment:
