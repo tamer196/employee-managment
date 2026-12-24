@@ -1,0 +1,19 @@
+# compose.prod.yaml (production-like): the Pages build served by nginx under /employee-managment/, as on GitHub Pages.
+# Run: docker compose -f compose.prod.yaml up --build   then open http://localhost:3030/employee-managment/
+# Stop with: docker compose -f compose.prod.yaml down
+services:
+  web:
+    build:
+      context: .
+      args:
+        BUILD_DIR: dist/employee-managment/browser
+        BASE_PATH: /employee-managment/
+    image: employee-managment-web:local
+    ports:
+      - "${WEB_PORT:-3030}:8080"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 64m
+          cpus: "0.50"
