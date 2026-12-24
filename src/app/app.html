@@ -1,0 +1,96 @@
+<a class="skip-link" href="#main" (click)="skipToMain($event)">Skip to main content</a>
+<div
+  class="app"
+  [attr.data-nav]="nav.mode() === 'rail' ? 'rail' : null"
+  [attr.data-drawer]="nav.drawerOpen() ? 'open' : null"
+>
+  <header #header class="topbar" [attr.inert]="nav.drawerOpen() ? '' : null">
+    <button
+      #menuButton
+      id="nav-toggle"
+      class="icon-btn"
+      type="button"
+      aria-controls="sidenav"
+      [attr.aria-expanded]="nav.expanded()"
+      [attr.aria-label]="nav.buttonLabel()"
+      (click)="toggleNav()"
+    >
+      <svg uiIcon="menu"></svg>
+    </button>
+    <a class="brand" routerLink="/">
+      <span class="brand-mark"><svg uiIcon="users"></svg></span>
+      <span>Employee Management</span>
+    </a>
+    <span class="topbar-spacer"></span>
+    <div class="topbar-actions">
+      <button
+        class="icon-btn theme-toggle"
+        type="button"
+        aria-label="Dark theme"
+        [attr.aria-pressed]="theme.theme() === 'dark'"
+        (click)="theme.toggle()"
+      >
+        <svg uiIcon="sun" class="i-sun"></svg>
+        <svg uiIcon="moon" class="i-moon"></svg>
+      </button>
+    </div>
+  </header>
+  <div class="shell">
+    <nav
+      #sidenav
+      id="sidenav"
+      class="sidenav"
+      [attr.role]="nav.drawerOpen() ? 'dialog' : null"
+      [attr.aria-modal]="nav.drawerOpen() ? 'true' : null"
+      [attr.aria-label]="nav.drawerOpen() ? 'Main navigation' : 'Main'"
+      [cdkTrapFocus]="nav.drawerOpen()"
+    >
+      <div class="drawer-head">
+        <a class="brand" routerLink="/">
+          <span class="brand-mark"><svg uiIcon="users"></svg></span>
+          <span>Employee Management</span>
+        </a>
+        <button
+          class="icon-btn"
+          type="button"
+          aria-label="Close navigation"
+          (click)="closeDrawer()"
+        >
+          <svg uiIcon="x"></svg>
+        </button>
+      </div>
+      <div class="nav-group">
+        <ul class="nav-list">
+          @for (item of items; track item.path) {
+            <li>
+              <a
+                class="nav-link"
+                [routerLink]="item.path"
+                routerLinkActive
+                ariaCurrentWhenActive="page"
+                [routerLinkActiveOptions]="{ exact: item.exact }"
+              >
+                <svg [uiIcon]="item.icon"></svg>
+                <span>{{ item.label }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </nav>
+    <button
+      type="button"
+      class="scrim"
+      tabindex="-1"
+      aria-hidden="true"
+      (click)="closeDrawer()"
+    ></button>
+    <main #main id="main" tabindex="-1" [attr.inert]="nav.drawerOpen() ? '' : null">
+      <div class="content">
+        <ui-breadcrumb [crumbs]="crumbs()" />
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+</div>
+<ui-toast-host />
