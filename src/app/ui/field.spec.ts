@@ -13,17 +13,20 @@ import { UiControl, UiField } from './field';
     >
       <input uiControl type="email" />
     </ui-field>
-    <ui-field label="Department" id="dept">
+    <ui-field label="Department" controlId="dept" [error]="deptError()">
       <select uiControl>
         <option>Design</option>
       </select>
     </ui-field>
     <ui-field label="Notes"><textarea uiControl></textarea></ui-field>
+    <input uiControl id="standalone" />
+    <input uiControl />
   `,
 })
 class Host {
   error = signal<string | null>(null);
   optional = signal(false);
+  deptError = signal<string | null>(null);
 }
 
 describe('UiField', () => {
@@ -72,5 +75,26 @@ describe('UiField', () => {
     expect(el.querySelector('select')!.className).toBe('select');
     expect(el.querySelector('textarea')!.className).toBe('textarea');
     expect(el.querySelectorAll('select')[0].hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('writes the control id once: the field host has none, so a summary link reaches the control', async () => {
+    const { host, fixture, el } = await setup();
+    host.deptError.set('Enter a department');
+    await fixture.whenStable();
+    expect(el.querySelectorAll('#dept')).toHaveLength(1);
+    expect(el.querySelector('#dept')?.tagName).toBe('SELECT');
+    expect(el.querySelectorAll('ui-field')[1].hasAttribute('id')).toBe(false);
+    document.body.appendChild(el);
+    el.querySelector<HTMLElement>('#dept')!.focus();
+    expect(document.activeElement?.tagName).toBe('SELECT');
+    el.remove();
+  });
+
+  it('a control outside a field keeps its own id, or none', async () => {
+    const { el } = await setup();
+    expect(el.querySelector('#standalone')?.className).toBe('input');
+    const bare = el.querySelectorAll('input')[2];
+    expect(bare.hasAttribute('id')).toBe(false);
+    expect(el.innerHTML).not.toContain('id="undefined"');
   });
 });

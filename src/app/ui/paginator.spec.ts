@@ -90,6 +90,19 @@ describe('UiPaginator', () => {
     expect(host.page()).toBe(7);
   });
 
+  it('moves back into range when the total shrinks', async () => {
+    const { fixture, host, summary } = await setup();
+    host.page.set(7);
+    await fixture.whenStable();
+    host.total.set(40);
+    await fixture.whenStable();
+    expect(host.page()).toBe(2);
+    expect(summary()).toBe('Showing 21–40 of 40');
+    host.total.set(0);
+    await fixture.whenStable();
+    expect(host.page()).toBe(1);
+  });
+
   it('a new page size goes back to page 1', async () => {
     const { fixture, host, el } = await setup();
     host.page.set(4);

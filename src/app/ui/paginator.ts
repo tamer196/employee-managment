@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, input, model } from '@angular/core';
 import { UiIcon } from './icon';
 
 /** Page numbers to show: first, last, the current page and its neighbours, with `null` for each gap. */
@@ -105,6 +105,15 @@ export class UiPaginator {
     const to = Math.min(total, this.page() * this.pageSize());
     return `Showing ${from}–${to} of ${total}`;
   });
+
+  constructor() {
+    // When the data shrinks (a filter, a delete on the last page) the page moves back into range.
+    effect(() => {
+      if (this.page() > this.pageCount()) {
+        this.page.set(this.pageCount());
+      }
+    });
+  }
 
   protected go(event: Event, target: number): void {
     event.preventDefault(); // href="#" would resolve against <base href>
