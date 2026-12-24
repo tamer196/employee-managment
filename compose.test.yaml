@@ -2,7 +2,7 @@
 # Run: docker compose -f compose.test.yaml run --rm test
 services:
   test:
-    image: mcr.microsoft.com/playwright:v1.65.2-noble # must match the locked @playwright/test (npm run lint checks it)
+    image: mcr.microsoft.com/playwright:v1.66.1-noble # must match the locked @playwright/test (npm run lint checks it)
     working_dir: /app
     environment:
       CI: "true"
